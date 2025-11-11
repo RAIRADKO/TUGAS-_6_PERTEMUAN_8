@@ -31,3 +31,66 @@ Navigator.of(context).push(MaterialPageRoute(
     tahunLahir: tahunLahir, // <-- Data tahun lahir dikirim
   ),
 ));
+```
+
+# Penerimaan Data (di tampil_data.dart)
+
+Halaman TampilData adalah StatelessWidget yang disiapkan untuk menerima data saat dibuat.
+
+* **Deklarasi Variabel**: Class TampilData mendeklarasikan variabel final untuk menyimpan data yang akan diterima (nama, nim, tahunLahir).
+* **Constructor**: Constructor TampilData mewajibkan parameter (required) untuk variabel-variabel tersebut. Di sinilah data yang dikirim dari FormData "ditangkap" dan disimpan.
+* **Penggunaan Data**: Di dalam method build, data yang sudah tersimpan di variabel final (seperti nama, nim, tahunLahir) digunakan untuk menghitung umur dan ditampilkan ke layar.
+
+**Contoh Kode di `tampil_data.dart`:**
+
+```dart
+import 'package:flutter/material.dart';
+
+class TampilData extends StatelessWidget {
+  // 1. Deklarasi variabel untuk menampung data
+  final String nama;
+  final String nim;
+  final int tahunLahir;
+
+  // 2. Constructor untuk menerima data
+  const TampilData({
+    Key? key,
+    required this.nama,
+    required this.nim,
+    required this.tahunLahir,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    int umur = 0;
+    if (tahunLahir > 0) {
+      umur = DateTime.now().year - tahunLahir;
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Hasil Data Mahasiswa'),
+        backgroundColor: Colors.teal,
+      ),
+      body: Center(
+        child: Container(
+          // ...
+          child: Column(
+            // ...
+            children: [
+              // 3. Data yang diterima digunakan di sini
+              _buildDataRow(icon: Icons.person, label: 'Nama', value: nama),
+              _buildDataRow(icon: Icons.school, label: 'NIM', value: nim),
+              _buildDataRow(icon: Icons.calendar_today, label: 'Tahun Lahir', value: tahunLahir.toString()),
+              // ...
+              _buildDataRow(icon: Icons.cake, label: 'Perkiraan Umur', value: '$umur tahun'),
+            ],
+          ),
+          // ...
+        ),
+      ),
+    );
+  }
+  
+  // ... (Widget _buildDataRow)
+}
