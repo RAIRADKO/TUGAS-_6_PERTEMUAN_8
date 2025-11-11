@@ -1,16 +1,33 @@
-# tugas_6_pertemuan_8
+# Penjelasan Proses Passing Data (Flutter)
 
-A new Flutter project.
+Dokumen ini menjelaskan alur pengiriman (passing) data dari halaman form (`lib/ui/form_data.dart`) ke halaman tampilan hasil (`lib/ui/tampil_data.dart`) dalam aplikasi Flutter ini.
 
-## Getting Started
+Proses ini menggunakan metode **Constructor Parameter Passing** melalui `Navigator`.
 
-This project is a starting point for a Flutter application.
+## Alur Proses
 
-A few resources to get you started if this is your first Flutter project:
+### 1. Pengiriman Data (dari `form_data.dart`)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Halaman ini bertugas mengumpulkan input dari pengguna dan mengirimkannya saat tombol "Kirim Data" ditekan.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+* **Pengumpulan Data**: Data diambil dari `TextEditingController` (misal: `_namaController.text`).
+* **Navigasi**: Proses pengiriman terjadi di dalam *event* `onPressed` pada `ElevatedButton`.
+* **Aksi**: Kita menggunakan `Navigator.of(context).push()` untuk berpindah halaman.
+* **Pengiriman via Constructor**: Saat membuat halaman `TampilData` di dalam `MaterialPageRoute`, kita memasukkan data yang sudah dikumpulkan ke dalam *constructor* halaman tersebut.
+
+**Contoh Kode di `form_data.dart`:**
+
+```dart
+// ... di dalam onPressed
+String nama = _namaController.text;
+String nim = _nimController.text;
+int tahunLahir = int.tryParse(_tahunLahirController.text) ?? 0;
+
+// Navigasi sambil mengirim data
+Navigator.of(context).push(MaterialPageRoute(
+  builder: (context) => TampilData(
+    nama: nama,         // <-- Data nama dikirim
+    nim: nim,           // <-- Data NIM dikirim
+    tahunLahir: tahunLahir, // <-- Data tahun lahir dikirim
+  ),
+));
